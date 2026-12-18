@@ -189,6 +189,10 @@ class UnitaryGCCSD(ccsd.CCSDBase):
         from pyscf.ucc import ucc_ppt
         return ucc_ppt.EOMIP(self).kernel(nroots, koopmans, guess, eris)
 
+    def ipccsd(self, nroots=1, koopmans=False, guess=None, eris=None):
+        from pyscf.ucc import ucc_cvs
+        return ucc_cvs.EOMIP_CVS(self).kernel(nroots, koopmans, guess, eris)
+
     def eaccsd(self, nroots=1, koopmans=False, guess=None, eris=None):
         from pyscf.ucc import ucc_ppt
         return ucc_ppt.EOMEA(self).kernel(nroots, koopmans, guess, eris)
